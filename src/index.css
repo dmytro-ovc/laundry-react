@@ -3,37 +3,108 @@ body {
     font-family: Montserrat, sans-serif;
     background-color: #262626;
 }
-.navbar {
-    padding: 16px;
-    display: flex;
-    background-color: #141414;
+h1, h2, h3 {
+    margin: 0;
 }
-.navbar button {
-    background-color: #43339f;
+.navbar {
+    display: flex;
+    align-items: center;
+    background-color: #141414;
+    z-index: 100;
+}
+
+.navbar a {
+    text-decoration: none;
+}
+
+.navbar p {
+    margin: 0;
+    padding: 0;
+}
+
+.nav-btn {
     border: none;
     color: white;
-    font-size: 16px;
-    padding: 6px 14px;
-    margin-right: 20px;
-    border-radius: 10px;
-    transition: 0.1s ease-in;
+    background: transparent;
     cursor: pointer;
+    transition: 0.15s ease-in;
+    font-weight: 500;
 }
-.navbar button:hover {
-    background-color: #4e3bb9;
+
+@media (max-width: 930px) {
+    body {
+        padding-bottom: 75px;
+    }
+
+    .navbar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        padding: 6px 4px;
+        box-sizing: border-box;
+        justify-content: space-around;
+    }
+
+    .navbar .right {
+        display: contents;
+    }
+
+    .nav-btn {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        padding: 8px 2px;
+        font-size: 11px;
+        border-radius: 12px;
+    }
+
+    .navbar i {
+        font-size: 18px;
+        margin: 0;
+    }
 }
-.navbar .exit {
+@media (min-width: 931px) {
+    .navbar {
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .navbar .right {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-left: auto;
+    }
+
+    .nav-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 16px;
+        padding: 6px 14px;
+        border-radius: 10px;
+    }
+}
+.active {
+    background-color: #43339f;
+    box-shadow: 0px 0px 10px 0px #43339f;
+}
+.active:hover {
+    background-color: #4d3bb6;
+}
+.nav-btn:hover:not(.active) {
+    background-color: #2e2e2e;
+    box-shadow: 0px 0px 10px 0px #2e2e2e;
+}
+.exit {
     background-color: #FF494C;
+    box-shadow: 0px 0px 10px 0px #FF494C;
 }
 .navbar .exit:hover {
     background-color: #ff696b;
-}
-.navbar i {
-    margin-right: 8px;
-}
-.navbar .right {
-    position: absolute;
-    right: 0;
 }
 
 /* Main page */
@@ -46,10 +117,11 @@ body {
 
 /* Activity */
 .activity-cards-container {
-    margin-top: 50px;
+    margin: 50px 20px 20px;
     display: grid;
     grid-gap: 16px;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+
 }
 .activity-card h2 {
     margin: 0 auto 10px;
@@ -61,6 +133,10 @@ body {
     border-radius: 16px;
     display: flex;
     flex-direction: column;
+    transition: 0.1s ease-in;
+}
+.activity-card:hover {
+    background-color: #464646;
 }
 .activity-card button {
     border: none;
@@ -87,4 +163,122 @@ body {
 }
 .activity-card p {
     text-align: center;
+}
+.popup-notification {
+    padding: 20px;
+    background-color: #101010;
+    color: white;
+    border-radius: 8px;
+    position: fixed;
+    bottom: 0;
+    margin: 20px;
+    box-shadow: 0px 0px 10px 0px #101010;
+}
+.popup-notification button {
+    border-radius: 64px;
+    margin-left: 8px;
+    background-color: #ff5656;
+    border: none;
+    color: white;
+}
+
+.machines-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Дві рівні колонки на широкому екрані */
+    gap: 40px;
+    padding: 30px;
+}
+
+.machines-container {
+    color: white;
+    min-width: 0; /* Захист від виходу сітки за межі екрана */
+}
+
+.machines-list {
+    margin-top: 20px;
+    display: grid;
+    /* Картки самі підлаштовують кількість у ряду (3, 2 або 1) залежно від ширини */
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+}
+
+/* Якщо ширина екрана менша за ~800px (2 картки по 160px + відступи в кожній колонці),
+   переносимо сушильні машини під пральні */
+@media (max-width: 820px) {
+    .machines-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.machine-card {
+    padding: 16px;
+    background-color: #3A3A3A;
+    border-radius: 16px;
+    text-align: center;
+    transition: 0.1s ease-in;
+    cursor: default;
+}
+.machine-card:hover {
+    background-color: #464646;
+}
+.machine-card img {
+    width: 150px;
+    height: auto;
+}
+.machine-card h2 {
+    margin-bottom: 10px;
+}
+
+.button {
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 8px;
+    cursor: pointer;
+    transition: 0.1s;
+}
+
+.occupy {
+    background-color: #369F33;
+    box-shadow: 0px 0px 10px 0px #369F33;
+}
+.occupy:hover {
+    background-color: #45cb41;
+}
+
+.release {
+    background-color: #FF494C;
+    box-shadow: 0px 0px 10px 0px #FF494C;
+}
+.release:hover {
+    background-color: #ff6e70;
+}
+
+.leave-queue {
+    background-color: #9F6D33;
+    box-shadow: 0px 0px 10px 0px #9F6D33;
+}
+.leave-queue:hover {
+    background-color: #d08f44;
+}
+
+.join-queue {
+    background-color: #33629F;
+    box-shadow: 0px 0px 10px 0px #33629F;
+}
+.join-queue:hover {
+    background-color: #4383d5;
+}
+
+.full {
+    width: 100%;
+}
+
+.filters-container {
+    color: white;
+    display: flex;
+    padding: 32px 0 0 32px;
+}
+.filters-container p {
+    margin: 0 10px 0 0;
 }

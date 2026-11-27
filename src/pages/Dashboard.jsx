@@ -1,6 +1,9 @@
 import ActivityCard from "../components/ActivityCard.jsx";
+import { useLaundry } from "../context/LaundryContext.jsx";
 
-function Dashboard({ user, machines, onOccupy, onRelease, onLeaveQueue }) {
+function Dashboard() {
+    const { user, machines } = useLaundry();
+
     const washers = machines.filter(machine => machine.type === 'washer');
     const dryers = machines.filter(machine => machine.type === 'dryer');
 
@@ -10,9 +13,9 @@ function Dashboard({ user, machines, onOccupy, onRelease, onLeaveQueue }) {
     return (
         <>
             <div className='activity-cards-container'>
-                <ActivityCard type={"quickAccess"} user={user} machines={machines} onOccupy={onOccupy} />
-                <ActivityCard type={"sessions"} user={user} machines={machines} onRelease={onRelease} />
-                <ActivityCard type={"queue"} user={user} machines={machines} onLeaveQueue={onLeaveQueue} />
+                <ActivityCard type={"quickAccess"} />
+                <ActivityCard type={"sessions"} />
+                <ActivityCard type={"queue"} />
             </div>
             <div className='info-container'>
                 <p>Вітаємо, {user.name}!</p>

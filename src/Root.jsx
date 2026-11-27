@@ -1,54 +1,26 @@
-import {useState} from "react";
-import initialMachines from "./data/machines.json";
-import initialUser from "./data/userinfo.json";
+import { Routes, Route, Navigate } from 'react-router-dom';
+import { useLaundry } from "./context/LaundryContext.jsx";
+import Popup from "./components/Popup.jsx";
 import Navbar from "./components/Navbar.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
+import AllMachines from "./pages/AllMachines.jsx";
+import History from "./pages/History.jsx";
 
-function Root({}) {
-    const [machines, setMachines] = useState(initialMachines.list);
-    const [user, setUser] = useState(initialUser);
-
-    const handleOccupy = (type) => {
-        const freeMachine = machines.find(m => m.type === type && !m.occupied);
-        if (!freeMachine) return;
-
-        setMachines(prevMachines =>
-            prevMachines.map(m =>
-                m.id === freeMachine.id
-                    ? { ...m, occupied: true, occupiedBy: user.id }
-                    : m
-            )
-        );
-    };
-
-    const handleRelease = (machineId) => {
-        setMachines(prevMachines =>
-            prevMachines.map(m =>
-                m.id === machineId
-                    ? { ...m, occupied: false, occupiedBy: null }
-                    : m
-            )
-        );
-    };
-
-    const handleLeaveQueue = (machineId) => {
-        setUser(prevUser => ({
-            ...prevUser,
-            inQueueIds: prevUser.inQueueIds.filter(id => id !== machineId)
-        }));
-        setMachines(prevMachines =>
-            prevMachines.map(m =>
-                m.id === machineId
-                    ? { ...m, queue: m.queue.filter(id => id !== user.id) }
-                    : m
-            )
-        );
-    };
-
+function Root() {
+    const { user, popupMessage } = useLaundry();
     return (
         <>
         <Navbar isAdmin={user.isAdmin}/>
-        <Dashboard user={user} machines={machines} onOccupy={handleOccupy} onRelease={handleRelease} onLeaveQueue={handleLeaveQueue} />
+        <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/machines" element={<AllMachines />} />
+            <Route path="/history" element={<History />} />
+            {/*<Route path="/stats" element={<Statistics />} />*/}
+            {/*<Route path="/admin" element={user.isAdmin ? <AdminPanel /> : <Navigate to="/" replace />} />*/}
+
+            <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+        <Popup message={popupMessage} onClose={() => setPopupMessage(null)} />
         </>
     )
 }

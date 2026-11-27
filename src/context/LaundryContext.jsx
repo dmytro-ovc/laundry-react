@@ -1,0 +1,98 @@
+import {createContext, useContext, useState} from 'react';
+import initialMachines from '../data/machines.json';
+import initialUser from '../data/userinfo.json';
+
+const LaundryContext = createContext(null);
+
+export function LaundryProvider({ children }) {
+    const [machines, setMachines] = useState(initialMachines.list);
+    const [user, setUser] = useState(initialUser);
+    const [popupMessage, setPopupMessage] = useState(null);
+
+    const showPopup = (text) => {
+        setPopupMessage(text);
+        setTimeout(() => setPopupMessage(null), 3000);
+    };
+
+    const handleOccupy = (type, machineId = null) => {
+        const machine = machineId
+            ? machines.find(m => m.type === type && m.id === machineId && !m.occupied)
+            : machines.find(m => m.type === type && !m.occupied);
+
+        if (!machine) return null;
+
+        setMachines(prev =>
+            prev.map(m =>
+                m.id === machine.id ? { ...m, occupied: true, occupiedBy: user.id } : m
+            )
+        );
+
+        const title = machine.type === 'washer' ? 'пральну' : 'сушильну';
+        showPopup(`Ви зайняли ${title} машину №${machine.readableId}`);
+        return machine;
+    };
+
+    const handleRelease = (machineId) => {
+        const machine = machines.find(m => m.id === machineId);
+
+        setMachines(prev =>
+            prev.map(m =>
+                m.id === machineId ? { ...m, occupied: false, occupiedBy: null } : m
+            )
+        );
+
+        const title = machine.type === 'washer' ? 'пральну' : 'сушильну';
+        showPopup(`Ви звільнили ${title} машину №${machine.readableId}`);
+    };
+
+    const handleJoinQueue = (machineId) => {
+        const machine = machines.find(m => m.id === machineId);
+
+        setMachines(prev =>
+            prev.map(m =>
+                m.id === machineId && !m.queue.includes(user.id)
+                    ? { ...m, queue: [...m.queue, user.id] }
+                    : m
+            )
+        );
+
+        const title = machine.type === 'washer' ? 'пральну' : 'сушильну';
+        showPopup(`Ви стали в чергу на ${title} машину №${machine.readableId}`);
+    };
+
+    const handleLeaveQueue = (machineId) => {
+        const machine = machines.find(m => m.id === machineId);
+
+        setMachines(prev =>
+            prev.map(m =>
+                m.id === machineId
+                    ? { ...m, queue: m.queue.filter(id => id !== user.id) }
+                    : m
+            )
+        );
+
+        const title = machine.type === 'washer' ? 'пральну' : 'сушильну';
+        showPopup(`Ви покинули чергу на ${title} машину №${machine.readableId}`);
+    };
+
+    const value = {
+        user,
+        machines,
+        popupMessage,
+        setPopupMessage,
+        handleOccupy,
+        handleRelease,
+        handleJoinQueue,
+        handleLeaveQueue
+    };
+
+    return (
+        <LaundryContext.Provider value={value}>
+            {children}
+        </LaundryContext.Provider>
+    );
+}
+
+export function useLaundry() {
+    return useContext(LaundryContext);
+}

@@ -1,6 +1,5 @@
 {
   "id": 1,
   "name": "Дмитро",
-  "isAdmin": true,
-  "inQueueIds": [3, 7]
+  "isAdmin": true
 }
