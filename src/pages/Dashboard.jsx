@@ -17,7 +17,7 @@ function Dashboard() {
                 <ActivityCard type={"sessions"} />
                 <ActivityCard type={"queue"} />
             </div>
-            <div className='info-container'>
+            <div className='dashboard-info-container'>
                 <p>Вітаємо, {user.name}!</p>
                 <p>Наразі вільно <b>{availableWashers} пральних</b> та <b>{availableDryers} сушильних</b> машин.</p>
             </div>

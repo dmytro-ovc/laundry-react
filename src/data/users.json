@@ -1,0 +1,27 @@
+[
+  {
+    "id": 1,
+    "name": "Дмитро",
+    "isAdmin": true
+  },
+  {
+    "id": 2,
+    "name": "Олег",
+    "isAdmin": false
+  },
+  {
+    "id": 3,
+    "name": "Марія",
+    "isAdmin": false
+  },
+  {
+    "id": 4,
+    "name": "Олена",
+    "isAdmin": false
+  },
+  {
+    "id": 5,
+    "name": "Сергій",
+    "isAdmin": false
+  }
+]

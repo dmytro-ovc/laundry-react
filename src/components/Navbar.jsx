@@ -15,7 +15,7 @@ function Navbar({ isAdmin }) {
             <NavLink to="/history" className={getLinkClass}>
                 <i className="bi bi-clock-fill"></i><p>Історія</p>
             </NavLink>
-            <NavLink to="/statistics" className={getLinkClass}>
+            <NavLink to="/info" className={getLinkClass}>
                 <i className="bi bi-bar-chart-line-fill"></i><p>Інфо</p>
             </NavLink>
 

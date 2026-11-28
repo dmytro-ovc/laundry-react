@@ -5,6 +5,7 @@ import Navbar from "./components/Navbar.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import AllMachines from "./pages/AllMachines.jsx";
 import History from "./pages/History.jsx";
+import Info from "./pages/Info.jsx";
 
 function Root() {
     const { user, popupMessage } = useLaundry();
@@ -15,7 +16,7 @@ function Root() {
             <Route path="/" element={<Dashboard />} />
             <Route path="/machines" element={<AllMachines />} />
             <Route path="/history" element={<History />} />
-            {/*<Route path="/stats" element={<Statistics />} />*/}
+            <Route path="/info" element={<Info />} />
             {/*<Route path="/admin" element={user.isAdmin ? <AdminPanel /> : <Navigate to="/" replace />} />*/}
 
             <Route path="*" element={<Navigate to="/" replace />} />

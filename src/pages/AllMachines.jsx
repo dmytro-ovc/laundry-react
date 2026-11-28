@@ -25,12 +25,12 @@ function AllMachines() {
     return (
         <>
             <div className='filters-container'>
-                <p>Показувати: </p>
+                <p>Показувати тільки</p>
                 <select id='filter-machines' onChange={(e) => setFilter(e.target.value)}>
                     <option value='all'>Всі машини</option>
-                    <option value='free'>Тільки вільні</option>
-                    <option value='mine'>Тільки зайняті вами</option>
-                    <option value='queue'>Тільки в черзі</option>
+                    <option value='free'>Вільні</option>
+                    <option value='mine'>Зайняті вами</option>
+                    <option value='queue'>В черзі</option>
                 </select>
             </div>
             <div className='machines-grid'>

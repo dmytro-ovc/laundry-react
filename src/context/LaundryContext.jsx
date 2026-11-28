@@ -1,12 +1,22 @@
 import {createContext, useContext, useState} from 'react';
 import initialMachines from '../data/machines.json';
-import initialUser from '../data/userinfo.json';
+import initialUsers from '../data/users.json';
+import initialHistory from '../data/history.json';
 
 const LaundryContext = createContext(null);
 
+const getLocalISOString = () => {
+    const now = new Date();
+    const offset = now.getTimezoneOffset() * 60000;
+    return new Date(now - offset).toISOString().slice(0, 19);
+};
+
 export function LaundryProvider({ children }) {
-    const [machines, setMachines] = useState(initialMachines.list);
-    const [user, setUser] = useState(initialUser);
+    const user = initialUsers[0];
+
+    const [machines, setMachines] = useState(initialMachines);
+    const [users, setUsers] = useState(initialUsers);
+    const [history, setHistory] = useState(initialHistory);
     const [popupMessage, setPopupMessage] = useState(null);
 
     const showPopup = (text) => {
@@ -29,6 +39,20 @@ export function LaundryProvider({ children }) {
 
         const title = machine.type === 'washer' ? 'пральну' : 'сушильну';
         showPopup(`Ви зайняли ${title} машину №${machine.readableId}`);
+
+        const now = new Date()
+        setHistory(
+            [
+                {
+                    userId: user.id,
+                    machineId: machine.id,
+                    dateBegin: getLocalISOString(),
+                    dateEnd: null
+                },
+                ...history,
+            ]
+        )
+
         return machine;
     };
 
@@ -43,6 +67,14 @@ export function LaundryProvider({ children }) {
 
         const title = machine.type === 'washer' ? 'пральну' : 'сушильну';
         showPopup(`Ви звільнили ${title} машину №${machine.readableId}`);
+
+        setHistory(prev =>
+            prev.map(item =>
+                item.machineId === machineId && item.dateEnd === null
+                    ? { ...item, dateEnd: getLocalISOString() }
+                    : item
+            )
+        );
     };
 
     const handleJoinQueue = (machineId) => {
@@ -75,15 +107,21 @@ export function LaundryProvider({ children }) {
         showPopup(`Ви покинули чергу на ${title} машину №${machine.readableId}`);
     };
 
+    const getUserName = (id) => {
+        return users.find(u => u.id === id).name;
+    }
+
     const value = {
         user,
         machines,
         popupMessage,
+        history,
         setPopupMessage,
         handleOccupy,
         handleRelease,
         handleJoinQueue,
-        handleLeaveQueue
+        handleLeaveQueue,
+        getUserName,
     };
 
     return (

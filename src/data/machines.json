@@ -1,68 +1,66 @@
-{
-  "list": [
-    {
-      "id": 1,
-      "readableId": 1,
-      "occupied": false,
-      "occupiedBy": null,
-      "queue": [],
-      "type": "washer"
-    },
-    {
-      "id": 2,
-      "readableId": 2,
-      "occupied": true,
-      "occupiedBy": 1,
-      "queue": [],
-      "type": "washer"
-    },
-    {
-      "id": 3,
-      "readableId": 3,
-      "occupied": true,
-      "occupiedBy": 2,
-      "queue": [1],
-      "type": "washer"
-    },
-    {
-      "id": 4,
-      "readableId": 4,
-      "occupied": false,
-      "occupiedBy": null,
-      "queue": [],
-      "type": "washer"
-    },
-    {
-      "id": 5,
-      "readableId": 1,
-      "occupied": true,
-      "occupiedBy": 1,
-      "queue": [],
-      "type": "dryer"
-    },
-    {
-      "id": 6,
-      "readableId": 2,
-      "occupied": false,
-      "occupiedBy": null,
-      "queue": [],
-      "type": "dryer"
-    },
-    {
-      "id": 7,
-      "readableId": 3,
-      "occupied": true,
-      "occupiedBy": 3,
-      "queue": [1],
-      "type": "dryer"
-    },
-    {
-      "id": 8,
-      "readableId": 4,
-      "occupied": false,
-      "occupiedBy": null,
-      "queue": [],
-      "type": "dryer"
-    }
-  ]
-}
+[
+  {
+    "id": 1,
+    "readableId": 1,
+    "occupied": false,
+    "occupiedBy": null,
+    "queue": [],
+    "type": "washer"
+  },
+  {
+    "id": 2,
+    "readableId": 2,
+    "occupied": true,
+    "occupiedBy": 1,
+    "queue": [],
+    "type": "washer"
+  },
+  {
+    "id": 3,
+    "readableId": 3,
+    "occupied": true,
+    "occupiedBy": 2,
+    "queue": [1],
+    "type": "washer"
+  },
+  {
+    "id": 4,
+    "readableId": 4,
+    "occupied": false,
+    "occupiedBy": null,
+    "queue": [],
+    "type": "washer"
+  },
+  {
+    "id": 5,
+    "readableId": 1,
+    "occupied": true,
+    "occupiedBy": 1,
+    "queue": [],
+    "type": "dryer"
+  },
+  {
+    "id": 6,
+    "readableId": 2,
+    "occupied": false,
+    "occupiedBy": null,
+    "queue": [],
+    "type": "dryer"
+  },
+  {
+    "id": 7,
+    "readableId": 3,
+    "occupied": true,
+    "occupiedBy": 3,
+    "queue": [1],
+    "type": "dryer"
+  },
+  {
+    "id": 8,
+    "readableId": 4,
+    "occupied": false,
+    "occupiedBy": null,
+    "queue": [],
+    "type": "dryer"
+  }
+]

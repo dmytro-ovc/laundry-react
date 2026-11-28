@@ -108,7 +108,7 @@ h1, h2, h3 {
 }
 
 /* Main page */
-.info-container {
+.dashboard-info-container {
     margin-top: 50px;
     text-align: center;
     color: white;
@@ -184,26 +184,24 @@ h1, h2, h3 {
 
 .machines-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr; /* Дві рівні колонки на широкому екрані */
+    grid-template-columns: 1fr 1fr;
     gap: 40px;
     padding: 30px;
+    color: white;
 }
 
 .machines-container {
     color: white;
-    min-width: 0; /* Захист від виходу сітки за межі екрана */
+    min-width: 0;
 }
 
 .machines-list {
     margin-top: 20px;
     display: grid;
-    /* Картки самі підлаштовують кількість у ряду (3, 2 або 1) залежно від ширини */
     grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
     gap: 16px;
 }
 
-/* Якщо ширина екрана менша за ~800px (2 картки по 160px + відступи в кожній колонці),
-   переносимо сушильні машини під пральні */
 @media (max-width: 820px) {
     .machines-grid {
         grid-template-columns: 1fr;
@@ -222,7 +220,7 @@ h1, h2, h3 {
     background-color: #464646;
 }
 .machine-card img {
-    width: 150px;
+    width: 70%;
     height: auto;
 }
 .machine-card h2 {
@@ -234,8 +232,10 @@ h1, h2, h3 {
     border: none;
     border-radius: 12px;
     padding: 8px;
-    cursor: pointer;
     transition: 0.1s;
+}
+.button:not(:disabled) {
+    cursor: pointer;
 }
 
 .occupy {
@@ -281,4 +281,160 @@ h1, h2, h3 {
 }
 .filters-container p {
     margin: 0 10px 0 0;
+}
+
+.history-layout {
+    color: white;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 30px;
+    padding: 30px;
+}
+.history-card {
+    display: grid;
+    grid-template-columns: minmax(140px, auto) 1fr auto;
+    align-items: center;
+    gap: 16px;
+    border-radius: 16px;
+    background-color: #3A3A3A;
+    padding: 16px;
+    margin-top: 20px;
+    transition: 0.1s ease-in;
+}
+
+.history-card-username {
+    color: #9F6D33;
+    text-align: right;
+}
+.history-card span:nth-child(2),
+.history-card span:nth-child(3) {
+    white-space: nowrap;
+}
+.history-card:hover {
+    background-color: #464646;
+}
+.history-card p {
+    padding: 0;
+    margin: 0;
+}
+.timerange {
+    color: #A5A5A5;
+}
+
+.filters-section {
+    display: block;
+}
+.filters-section p {
+    margin: 0 8px 0 0;
+}
+.filters-section input[type=number] {
+    max-width: 50px;
+    margin-right: 8px;
+}
+.filter-element {
+    margin-top: 16px;
+    display: flex;
+}
+.filter-entries {
+    display: flex;
+}
+
+.paginator span {
+    margin-left: 16px;
+    margin-right: 16px;
+}
+.switcher:not(:disabled) {
+    background-color: #12a3ff;
+    box-shadow: 0px 0px 10px 0px #12a3ff;
+}
+.switcher:hover:not(:disabled) {
+    background-color: #74c9ff;
+}
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+.round {
+    border-radius: 999px;
+}
+
+.general-info {
+    color: white;
+}
+.info-container {
+    padding: 16px;
+}
+.card-list {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+}
+
+.info-card {
+    padding: 12px;
+    background-color: #3A3A3A;
+    border-radius: 16px;
+    transition: 0.1s ease-in;
+}
+.info-card:hover {
+    background-color: #464646;
+}
+
+.info-card p {
+    margin: 10px 0 0;
+    padding: 0;
+    color: orange;
+}
+
+.charts-grid {
+    margin-top: 64px;
+    color: white;
+    display: grid;
+    gap: 32px;
+}
+@media (max-width: 930px) {
+    .history-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .filters-section {
+        order: -1;
+    }
+}
+@media (max-width: 600px) {
+    .history-card {
+        display: block;
+    }
+    .history-card-username {
+        text-align: left;
+    }
+    .filter-element {
+        display: block;
+    }
+    .history-header {
+        display: block;
+    }
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+}
+@media (min-width: 1100px) {
+    .charts-grid {
+        grid-template-columns: repeat(auto-fill, minmax(500px, 2fr));
+    }
+}
+.info-filters {
+    display: flex;
+}
+.info-filters p {
+    margin: 0 8px 0 0;
+    color: #A5A5A5;
+}
+.info-date-selector {
+    background-color: #3A3A3A;
+    padding: 2px;
+    border-radius: 4px;
 }

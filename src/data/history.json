@@ -1,0 +1,134 @@
+[
+  {
+    "userId": 1,
+    "machineId": 1,
+    "dateBegin": "2026-11-27T14:58:00",
+    "dateEnd": "2026-11-27T16:32:00"
+  },
+  {
+    "userId": 1,
+    "machineId": 5,
+    "dateBegin": "2026-11-27T16:35:00",
+    "dateEnd": "2026-11-27T17:25:00"
+  },
+  {
+    "userId": 2,
+    "machineId": 2,
+    "dateBegin": "2026-11-27T11:10:00",
+    "dateEnd": "2026-11-27T12:45:00"
+  },
+  {
+    "userId": 3,
+    "machineId": 8,
+    "dateBegin": "2026-11-26T19:00:00",
+    "dateEnd": "2026-11-26T20:15:00"
+  },
+  {
+    "userId": 4,
+    "machineId": 3,
+    "dateBegin": "2026-11-26T15:20:00",
+    "dateEnd": "2026-11-26T16:05:00"
+  },
+  {
+    "userId": 5,
+    "machineId": 4,
+    "dateBegin": "2026-11-25T20:10:00",
+    "dateEnd": "2026-11-25T22:00:00"
+  },
+  {
+    "userId": 1,
+    "machineId": 2,
+    "dateBegin": "2026-11-25T13:00:00",
+    "dateEnd": "2026-11-25T14:20:00"
+  },
+  {
+    "userId": 2,
+    "machineId": 6,
+    "dateBegin": "2026-11-24T18:15:00",
+    "dateEnd": "2026-11-24T19:00:00"
+  },
+  {
+    "userId": 3,
+    "machineId": 1,
+    "dateBegin": "2026-11-23T10:30:00",
+    "dateEnd": "2026-11-23T12:10:00"
+  },
+  {
+    "userId": 4,
+    "machineId": 7,
+    "dateBegin": "2026-11-22T17:40:00",
+    "dateEnd": "2026-11-22T18:30:00"
+  },
+  {
+    "userId": 5,
+    "machineId": 3,
+    "dateBegin": "2026-11-21T14:00:00",
+    "dateEnd": "2026-11-21T15:35:00"
+  },
+  {
+    "userId": 1,
+    "machineId": 6,
+    "dateBegin": "2026-11-20T21:05:00",
+    "dateEnd": "2026-11-20T21:50:00"
+  },
+  {
+    "userId": 2,
+    "machineId": 4,
+    "dateBegin": "2026-11-19T16:10:00",
+    "dateEnd": "2026-11-19T17:40:00"
+  },
+  {
+    "userId": 3,
+    "machineId": 2,
+    "dateBegin": "2026-11-18T12:00:00",
+    "dateEnd": "2026-11-18T12:45:00"
+  },
+  {
+    "userId": 4,
+    "machineId": 5,
+    "dateBegin": "2026-11-17T19:25:00",
+    "dateEnd": "2026-11-17T20:55:00"
+  },
+  {
+    "userId": 5,
+    "machineId": 8,
+    "dateBegin": "2026-11-16T15:00:00",
+    "dateEnd": "2026-11-16T15:40:00"
+  },
+  {
+    "userId": 1,
+    "machineId": 3,
+    "dateBegin": "2026-11-15T11:20:00",
+    "dateEnd": "2026-11-15T13:05:00"
+  },
+  {
+    "userId": 2,
+    "machineId": 1,
+    "dateBegin": "2026-11-15T09:15:00",
+    "dateEnd": "2026-11-15T10:05:00"
+  },
+  {
+    "userId": 3,
+    "machineId": 7,
+    "dateBegin": "2026-11-14T18:00:00",
+    "dateEnd": "2026-11-14T19:30:00"
+  },
+  {
+    "userId": 4,
+    "machineId": 4,
+    "dateBegin": "2026-11-14T14:10:00",
+    "dateEnd": "2026-11-14T15:25:00"
+  },
+  {
+    "userId": 5,
+    "machineId": 2,
+    "dateBegin": "2026-11-13T20:00:00",
+    "dateEnd": "2026-11-13T21:15:00"
+  },
+  {
+    "userId": 1,
+    "machineId": 8,
+    "dateBegin": "2026-11-13T17:10:00",
+    "dateEnd": "2026-11-13T17:55:00"
+  }
+]
