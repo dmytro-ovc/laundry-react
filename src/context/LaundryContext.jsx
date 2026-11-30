@@ -2,6 +2,7 @@ import {createContext, useContext, useState} from 'react';
 import initialMachines from '../data/machines.json';
 import initialUsers from '../data/users.json';
 import initialHistory from '../data/history.json';
+import {validateMachine} from "../domain/machineValidation.js";
 
 const LaundryContext = createContext(null);
 
@@ -108,38 +109,50 @@ export function LaundryProvider({ children }) {
     };
 
     const getUserName = (id) => {
-        return users.find(u => u.id === id).name;
-    }
+        return users.find(u => u.id === id)?.name ?? 'Невідомий користувач';
+    };
 
     const addMachine = (machineData) => {
-        if (!user?.isAdmin) return;
+        if (!user?.isAdmin) return { ok: false, message: 'Недостатньо прав' };
+        const validation = validateMachine(machineData, machines);
+        if (!validation.ok) return validation;
+
         const newMachine = {
             id: Date.now(),
-            type: machineData.type,
-            readableId: Number(machineData.readableId),
-            working: Boolean(machineData.working),
+            ...validation.value,
             occupied: false,
             occupiedBy: null,
             queue: []
         };
         setMachines(prev => [...prev, newMachine]);
         showPopup('Нову машину додано');
+        return { ok: true, record: newMachine };
     };
 
     const editMachine = (machineId, updatedFields) => {
-        if (!user?.isAdmin) return;
+        if (!user?.isAdmin) return { ok: false, message: 'Недостатньо прав' };
+        const current = machines.find(m => m.id === machineId);
+        if (!current) return { ok: false, message: 'Машину не знайдено' };
+
+        const validation = validateMachine({ ...current, ...updatedFields }, machines, machineId);
+        if (!validation.ok) return validation;
+
         setMachines(prev =>
-            prev.map(m =>
-                m.id === machineId ? { ...m, ...updatedFields } : m
-            )
+            prev.map(m => (m.id === machineId ? { ...m, ...validation.value } : m))
         );
         showPopup('Зміни збережено');
+        return { ok: true };
     };
 
     const deleteMachine = (machineId) => {
-        if (!user?.isAdmin) return;
+        if (!user?.isAdmin) return { ok: false, message: 'Недостатньо прав' };
+        const target = machines.find(m => m.id === machineId);
+        if (!target) return { ok: false, message: 'Машину не знайдено' };
+        if (target.occupied) return { ok: false, message: 'Неможливо видалити зайняту машину' };
+
         setMachines(prev => prev.filter(m => m.id !== machineId));
         showPopup('Машину видалено');
+        return { ok: true };
     };
 
     const value = {
