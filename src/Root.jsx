@@ -7,6 +7,8 @@ import AllMachines from "./pages/AllMachines.jsx";
 import History from "./pages/History.jsx";
 import Info from "./pages/Info.jsx";
 import Admin from "./pages/Admin.jsx";
+import UnknownPage from "./pages/UnknownPage.jsx";
+import MachineDetails from "./pages/MachineDetails.jsx";
 
 function Root() {
     const { user, popupMessage } = useLaundry();
@@ -15,12 +17,15 @@ function Root() {
         <Navbar isAdmin={user.isAdmin}/>
         <Routes>
             <Route path="/" element={<Dashboard />} />
-            <Route path="/machines" element={<AllMachines />} />
+            <Route path="/machines">
+                <Route index element={<AllMachines />} />
+                <Route path=":machineId" element={<MachineDetails />} />
+            </Route>
             <Route path="/history" element={<History />} />
             <Route path="/info" element={<Info />} />
             <Route path="/admin" element={user.isAdmin ? <Admin /> : <Navigate to="/" replace />} />
 
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<UnknownPage />} />
         </Routes>
         <Popup message={popupMessage} onClose={() => setPopupMessage(null)} />
         </>

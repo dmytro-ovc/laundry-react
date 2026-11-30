@@ -1,4 +1,5 @@
-import {useMemo, useState} from "react";
+import { useMemo } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useLaundry } from "../context/LaundryContext.jsx";
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import { BarChart } from '@mui/x-charts/BarChart';
@@ -17,9 +18,24 @@ function formatMinutes(totalMins) {
     return `${hours} год. ${mins} хв.`;
 }
 
+const ALLOWED_RANGES = ['all', 'month', '2-weeks', 'week', 'today']
+
 function Info() {
     const { history, machines, getUserName } = useLaundry();
-    const [timerange, setTimerange] = useState('all');
+    const [searchParams, setSearchParams] = useSearchParams()
+
+    const rawRange = searchParams.get('range')
+    const timerange = ALLOWED_RANGES.includes(rawRange) ? rawRange : 'all'
+
+    const handleRangeChange = (nextRange) => {
+        const next = new URLSearchParams(searchParams)
+        if (nextRange === 'all') {
+            next.delete('range')
+        } else {
+            next.set('range', nextRange)
+        }
+        setSearchParams(next)
+    };
 
     const stats = useMemo(() => {
         const now = new Date();
@@ -97,7 +113,7 @@ function Info() {
         <div className='info-container'>
             <div className='info-filters'>
                 <p>Показати статистику за:</p>
-                <select id='info-date-selector' onChange={(e) => setTimerange(e.target.value)}>
+                <select id='info-date-selector' value={timerange} onChange={(e) => handleRangeChange(e.target.value)}>
                     <option value='all'>Весь час</option>
                     <option value='month'>Місяць</option>
                     <option value='2-weeks'>2 тижні</option>

@@ -497,5 +497,31 @@ h1, h2, h3 {
 .machine-form-actions {
     display: flex;
     justify-content: space-between;
-
+}
+.unknown-page {
+    color: white;
+    text-align: center;
+    margin: 32px
+}
+.machine-card a, .machine-details a {
+    color: white;
+}
+.machine-details {
+    padding: 16px;
+    background-color: #3A3A3A;
+    border-radius: 16px;
+    width: fit-content;
+    color: white;
+    margin: 32px auto;
+    text-align: center;
+}
+.machine-details li {
+    list-style: none;
+    text-align: left;
+}
+.machine-details p {
+    margin: 0 0 8px 0;
+}
+.machine-details h2 {
+    margin-top: 16px;
 }
