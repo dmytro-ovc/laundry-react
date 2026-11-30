@@ -11,7 +11,25 @@ import UnknownPage from "./pages/UnknownPage.jsx";
 import MachineDetails from "./pages/MachineDetails.jsx";
 
 function Root() {
-    const { user, popupMessage } = useLaundry();
+    const { user, popupMessage, setPopupMessage, isLoading, error, reload } = useLaundry();
+
+    if (isLoading) {
+        return (
+            <div className="preload">
+                <p>Завантаження даних...</p>
+            </div>
+        )
+    }
+
+    if (error) {
+        return (
+            <div className="preload">
+                <p className="error">{error}</p>
+                <button className="button occupy" onClick={reload}>Повторити</button>
+            </div>
+        )
+    }
+
     return (
         <>
         <Navbar isAdmin={user.isAdmin}/>
