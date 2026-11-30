@@ -111,6 +111,37 @@ export function LaundryProvider({ children }) {
         return users.find(u => u.id === id).name;
     }
 
+    const addMachine = (machineData) => {
+        if (!user?.isAdmin) return;
+        const newMachine = {
+            id: Date.now(),
+            type: machineData.type,
+            readableId: Number(machineData.readableId),
+            working: Boolean(machineData.working),
+            occupied: false,
+            occupiedBy: null,
+            queue: []
+        };
+        setMachines(prev => [...prev, newMachine]);
+        showPopup('Нову машину додано');
+    };
+
+    const editMachine = (machineId, updatedFields) => {
+        if (!user?.isAdmin) return;
+        setMachines(prev =>
+            prev.map(m =>
+                m.id === machineId ? { ...m, ...updatedFields } : m
+            )
+        );
+        showPopup('Зміни збережено');
+    };
+
+    const deleteMachine = (machineId) => {
+        if (!user?.isAdmin) return;
+        setMachines(prev => prev.filter(m => m.id !== machineId));
+        showPopup('Машину видалено');
+    };
+
     const value = {
         user,
         machines,
@@ -122,6 +153,9 @@ export function LaundryProvider({ children }) {
         handleJoinQueue,
         handleLeaveQueue,
         getUserName,
+        addMachine,
+        editMachine,
+        deleteMachine
     };
 
     return (

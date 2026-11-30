@@ -13,9 +13,11 @@ function Dashboard() {
     return (
         <>
             <div className='activity-cards-container'>
-                <ActivityCard type={"quickAccess"} />
-                <ActivityCard type={"sessions"} />
-                <ActivityCard type={"queue"} />
+                <div className='activity-cards'>
+                    <ActivityCard type={"quickAccess"} />
+                    <ActivityCard type={"sessions"} />
+                    <ActivityCard type={"queue"} />
+                </div>
             </div>
             <div className='dashboard-info-container'>
                 <p>Вітаємо, {user.name}!</p>
