@@ -25,7 +25,7 @@ export function LaundryProvider({ children }) {
         setTimeout(() => setPopupMessage(null), 3000);
     };
 
-    const loadData = useCallback(async () => {
+    const reload = useCallback(async () => {
         setIsLoading(true)
         setError(null)
         try {
@@ -41,8 +41,31 @@ export function LaundryProvider({ children }) {
     }, []);
 
     useEffect(() => {
-        loadData()
-    }, [loadData])
+        let ignore = false
+
+        laundryService.fetchAllData()
+            .then((data) => {
+                if (!ignore) {
+                    setMachines(data.machines)
+                    setUsers(data.users)
+                    setHistory(data.history)
+                }
+            })
+            .catch((err) => {
+                if (!ignore) {
+                    setError(err.message || 'Помилка завантаження даних')
+                }
+            })
+            .finally(() => {
+                if (!ignore) {
+                    setIsLoading(false)
+                }
+            });
+
+        return () => {
+            ignore = true
+        };
+    }, [])
 
     const handleOccupy = async (type, machineId = null) => {
         if (!user) return null
@@ -225,7 +248,7 @@ export function LaundryProvider({ children }) {
         history,
         isLoading,
         error,
-        reload: loadData,
+        reload,
         setPopupMessage,
         handleOccupy,
         handleRelease,
@@ -244,6 +267,7 @@ export function LaundryProvider({ children }) {
     );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useLaundry() {
     return useContext(LaundryContext);
 }

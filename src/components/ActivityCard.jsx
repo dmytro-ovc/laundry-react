@@ -6,8 +6,8 @@ function ActivityCard({ type }) {
     const washers = machines.filter(machine => machine.type === 'washer');
     const dryers = machines.filter(machine => machine.type === 'dryer');
 
-    const hasAvailableWasher = washers.some(washer => !washer.occupied);
-    const hasAvailableDryer = dryers.some(dryer => !dryer.occupied);
+    const hasAvailableWasher = washers.some(washer => !washer.occupied && washer.working);
+    const hasAvailableDryer = dryers.some(dryer => !dryer.occupied && dryer.working);
 
     const occupiedByUser = machines.filter(machine => machine.occupiedBy === user.id);
     const queuedByUser = machines.filter(machine => machine.queue.includes(user.id));
@@ -22,17 +22,21 @@ function ActivityCard({ type }) {
             return (
                 <div className='activity-card'>
                     <h2>Швидкий доступ</h2>
-                    {hasAvailableWasher && (
+                    {hasAvailableWasher ? (
                         <button className='button occupy full' onClick={() => handleOccupy('washer')}>
                             <i className="bi bi-droplet-fill"></i>
                             Зайняти пральну
                         </button>
+                    ) : (
+                        <p>Всі пральні машини зайняті.</p>
                     )}
-                    {hasAvailableDryer && (
+                    {hasAvailableDryer ? (
                         <button className='button occupy full' onClick={() => handleOccupy('dryer')}>
                             <i className="bi bi-sun-fill"></i>
                             Зайняти сушильну
                         </button>
+                    ) : (
+                        <p>Всі сушильні машини зайняті.</p>
                     )}
                 </div>
             );

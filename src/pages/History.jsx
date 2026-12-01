@@ -1,6 +1,7 @@
 import { useSearchParams } from "react-router-dom";
 import { useLaundry } from "../context/LaundryContext.jsx";
-import HistoryCard, {parseTime} from "../components/HistoryCard.jsx";
+import HistoryCard from "../components/HistoryCard.jsx";
+import { parseTime } from "../utils/parseTime.js";
 
 const ALLOWED_TYPES = ['all', 'washer', 'dryer']
 

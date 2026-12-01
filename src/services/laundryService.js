@@ -21,7 +21,9 @@ function read(key, fallbackData) {
     if (raw) {
         try {
             return JSON.parse(raw)
-        } catch { }
+        } catch {
+            // Повертання даних за замовчуванням у разі пошкодження
+        }
     }
     localStorage.setItem(key, JSON.stringify(fallbackData))
     return fallbackData

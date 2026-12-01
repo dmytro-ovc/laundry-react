@@ -2,7 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import { useLaundry } from "../context/LaundryContext.jsx";
 import washer from '../assets/washer.svg'
 import dryer from '../assets/dryer.svg'
-import {parseTime} from "../components/HistoryCard.jsx";
+import {parseTime} from "../utils/parseTime.js";
 
 function MachineDetails() {
     const { machineId } = useParams()

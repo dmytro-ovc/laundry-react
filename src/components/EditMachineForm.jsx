@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useLaundry } from "../context/LaundryContext.jsx";
 import { validateMachine } from "../domain/machineValidation.js";
 
@@ -7,31 +7,24 @@ function EditMachineForm({ machineId, onCloseForm }) {
     const isNew = typeof machineId === 'string'
     const machine = machineId && !isNew ? machines.find(m => m.id === machineId) : null
 
-    const [type, setType] = useState('washer')
-    const [readableId, setReadableId] = useState('')
-    const [working, setWorking] = useState(1)
-    const [note, setNote] = useState('')
+    const [type, setType] = useState(() =>
+        machine ? machine.type : (isNew ? machineId.split('-')[1] || 'washer' : 'washer')
+    )
+    const [readableId, setReadableId] = useState(() =>
+        machine ? String(machine.readableId) : ''
+    )
+    const [working, setWorking] = useState(() =>
+        machine ? (machine.working ? 1 : 0) : 1
+    )
+    const [note, setNote] = useState(() =>
+        machine ? (machine.note ?? '') : ''
+    )
     const [errors, setErrors] = useState({})
-
-    useEffect(() => {
-        setErrors({})
-        if (machine) {
-            setType(machine.type)
-            setReadableId(String(machine.readableId))
-            setWorking(machine.working ? 1 : 0)
-            setNote(machine.note ?? '')
-        } else if (isNew) {
-            setType(machineId.split('-')[1] || 'washer')
-            setReadableId('')
-            setWorking(1)
-            setNote('')
-        }
-    }, [machineId, machine, isNew])
 
     if (!machineId) return null
     if (!isNew && !machine) return null
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault()
 
         const validation = validateMachine(
@@ -46,8 +39,8 @@ function EditMachineForm({ machineId, onCloseForm }) {
         }
 
         const result = isNew
-            ? addMachine(validation.value)
-            : editMachine(machine.id, validation.value)
+            ? await addMachine(validation.value)
+            : await editMachine(machine.id, validation.value)
 
         if (result && !result.ok) {
             setErrors(result.errors || { form: result.message })
@@ -56,13 +49,17 @@ function EditMachineForm({ machineId, onCloseForm }) {
         onCloseForm()
     };
 
-    const handleDelete = () => {
+    const handleDelete = async () => {
         if (machine.occupied) {
             setErrors({ form: 'Неможливо видалити машину, поки вона зайнята.' })
             return
         }
         if (window.confirm(`Видалити машину №${machine.readableId}?`)) {
-            deleteMachine(machine.id)
+            const result = await deleteMachine(machine.id)
+            if (result && !result.ok) {
+                setErrors({ form: result.message })
+                return
+            }
             onCloseForm()
         }
     };

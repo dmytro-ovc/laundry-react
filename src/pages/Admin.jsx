@@ -91,7 +91,7 @@ function Admin() {
                 {dryers.length === 0 && <p>За заданими фільтрами сушильних машин не знайдено.</p>}
             </div>
         </div>
-        <EditMachineForm machineId={machineId} onCloseForm={onCloseForm}/>
+        <EditMachineForm key={machineId ?? 'closed'} machineId={machineId} onCloseForm={onCloseForm} />
         </>
     )
 }
