@@ -63,10 +63,10 @@ function MachineDetails() {
                 <p>Для цієї машини ще немає записів у історії.</p>
             ) : (
                 <ul>
-                    {machineHistory.slice(0, 5).map((entry) => {
+                    {machineHistory.slice(0, 5).map((entry, index) => {
                         const parsed = parseTime(entry)
                         return (
-                            <li key={entry.id}>
+                            <li key={`${entry.userId}-${entry.dateBegin}-${index}`}>
                                 {laundry.getUserName(entry.userId)}: {parsed.dateStr} {parsed.timeRange}
                             </li>
                         )

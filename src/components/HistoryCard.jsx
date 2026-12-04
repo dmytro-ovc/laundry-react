@@ -4,6 +4,7 @@ import { parseTime } from "../utils/parseTime.js";
 function HistoryCard({ entry }) {
     const laundry = useLaundry();
     const machine = laundry.machines.find(m => m.id === entry.machineId)
+    if (!machine) return null
     const title = machine.type === 'washer' ? 'Пральна' : 'Сушильна'
     const time = parseTime(entry);
 

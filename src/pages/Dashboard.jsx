@@ -7,8 +7,8 @@ function Dashboard() {
     const washers = machines.filter(machine => machine.type === 'washer');
     const dryers = machines.filter(machine => machine.type === 'dryer');
 
-    const availableWashers = washers.filter(washer => !washer.occupied).length;
-    const availableDryers = dryers.filter(dryer => !dryer.occupied).length;
+    const availableWashers = washers.filter(washer => !washer.occupied && washer.working).length;
+    const availableDryers = dryers.filter(dryer => !dryer.occupied && dryer.working).length;
 
     return (
         <>
